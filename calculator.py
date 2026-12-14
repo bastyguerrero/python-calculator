@@ -1,6 +1,7 @@
-# ==================================
+# ==========================================
 # BEGINNER PYTHON CALCULATOR
-# ==================================
+# Version 2.0
+# ==========================================
 
 # Function to perform calculations
 def calculate(num1, operator, num2):
@@ -23,90 +24,140 @@ def calculate(num1, operator, num2):
 # Function to display the menu
 def display_menu():
 
-    print("\n==============================")
-    print("      PYTHON CALCULATOR")
-    print("==============================")
-    print("1. Addition (+)")
-    print("2. Subtraction (-)")
-    print("3. Multiplication (*)")
-    print("4. Division (/)")
-    print("5. View Calculation History")
-    print("6. Exit")
-    print("==============================")
+    print("\n" + "=" * 40)
+    print("          PYTHON CALCULATOR")
+    print("=" * 40)
+    print("  1. Addition          (+)")
+    print("  2. Subtraction       (-)")
+    print("  3. Multiplication    (*)")
+    print("  4. Division          (/)")
+    print("-" * 40)
+    print("  5. View History")
+    print("  6. Clear History")
+    print("  7. Exit")
+    print("=" * 40)
 
 # Function to display calculation history
 def display_history(history):
 
-    print("\n===== CALCULATION HISTORY =====")
+    print("\n" + "=" * 40)
+    print("          CALCULATION HISTORY")
+    print("=" * 40)
 
     if not history:
-        print("No calculations yet!")
+        print("  No calculations yet!")
 
     else:
         for index, calculation in enumerate(history, start=1):
-            print(f"{index}. {calculation}")
+            print(f"  {index}. {calculation}")
+
+    print("=" * 40)
+
+# Function to clear calculation history
+def clear_history(history):
+
+    if not history:
+        print("\nThere is no history to clear.")
+        return
+
+    confirmation = input(
+        "\nAre you sure you want to clear history? (y/n): "
+    ).strip().lower()
+
+    if confirmation == "y":
+
+        history.clear()
+        print("Calculation history cleared!")
+
+    elif confirmation == "n":
+
+        print("History was not cleared.")
+
+    else:
+
+        print("Invalid confirmation. History was not cleared.")
 
 # Main function
 def main():
 
-    # Store previous calculations
     history = []
+
+    operators = {
+        "1": "+",
+        "2": "-",
+        "3": "*",
+        "4": "/"
+    }
 
     while True:
 
         display_menu()
 
-        choice = input("Choose an option (1-6): ").strip()
+        choice = input("\nChoose an option (1-7): ").strip()
 
         # Exit the calculator
-        if choice == "6":
-            print("Thank you for using the calculator!")
+        if choice == "7":
+
+            print("\nThank you for using Python Calculator!")
+            print("Goodbye!")
             break
 
         # View calculation history
-        if choice == "5":
+        elif choice == "5":
+
             display_history(history)
-            input("\nPress Enter to return to the menu...")
-            continue
 
-        # Match menu choices with operators
-        operators = {
-            "1": "+",
-            "2": "-",
-            "3": "*",
-            "4": "/"
-        }
+            input("\nPress Enter to continue...")
 
-        # Check if the choice is valid
-        if choice not in operators:
-            print("Invalid choice! Please choose 1-6.")
-            continue
+        # Clear calculation history
+        elif choice == "6":
 
-        try:
-            # Get numbers from the user
-            num1 = float(input("Enter the first number: "))
-            num2 = float(input("Enter the second number: "))
+            clear_history(history)
 
-            # Get the selected operator
-            operator = operators[choice]
+            input("\nPress Enter to continue...")
 
-            # Perform calculation
-            result = calculate(num1, operator, num2)
+        # Check whether the menu choice is valid
+        elif choice not in operators:
 
-        except ZeroDivisionError:
-            print("Error: Cannot divide by zero!")
-
-        except ValueError:
-            print("Error: Please enter valid numbers.")
+            print("\nInvalid choice! Please select 1-7.")
 
         else:
-            # Save successful calculation
-            calculation = f"{num1} {operator} {num2} = {result}"
-            history.append(calculation)
 
-            print(f"\nResult: {result}")
+            try:
 
-        input("\nPress Enter to return to the menu...")
+                # Get numbers from the user
+                num1 = float(input("Enter the first number: "))
+                num2 = float(input("Enter the second number: "))
+
+                # Get the selected operator
+                operator = operators[choice]
+
+                # Perform calculation
+                result = calculate(num1, operator, num2)
+
+            except ZeroDivisionError:
+
+                print("\nError: Cannot divide by zero!")
+
+            except ValueError:
+
+                print("\nError: Please enter valid numbers.")
+
+            else:
+
+                # Format numbers for cleaner output
+                calculation = (
+                    f"{num1:g} {operator} {num2:g} = {result:g}"
+                )
+
+                # Save calculation history
+                history.append(calculation)
+
+                print("\n" + "-" * 40)
+                print(f"  Result: {result:g}")
+                print("-" * 40)
+
+            input("\nPress Enter to return to the menu...")
 
 # Run the program
 if __name__ == "__main__":

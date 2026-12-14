@@ -18,6 +18,10 @@ This project is designed to practice fundamental Python programming concepts, in
 - Simple interactive menu
 - Calculation history
 - View previous calculations
+- Clear calculation history
+- Confirmation before clearing history
+- Improved terminal interface
+- Cleaner numerical output
 
 ## Technologies Used
 
