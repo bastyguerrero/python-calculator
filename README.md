@@ -16,6 +16,8 @@ This project is designed to practice fundamental Python programming concepts, in
 - Input validation and error handling
 - Division-by-zero protection
 - Simple interactive menu
+- Calculation history
+- View previous calculations
 
 ## Technologies Used
 
