@@ -79,6 +79,26 @@ Result: 15.0
 - Try and except
 - Basic debugging and testing
 
+## Running Tests
+
+This project uses Python's built-in unittest framework.
+
+To run the automated tests, execute:
+
+```bash
+python -m unittest -v
+```
+
+The test suite checks:
+
+- Addition
+- Subtraction
+- Multiplication
+- Division
+- Division by zero
+- Invalid operators
+- Negative numbers
+
 ## Project Status
 
 Completed — beginner version.
